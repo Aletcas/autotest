@@ -17,7 +17,7 @@ public class CatalogFilterTest {
 
     @When("I click on the category dropdown")
     public void iClickOnTheCategoryDropdown() {
-        pageObject.getPage().locator("select[type=text]").click();
+        pageObject.click("select[type=text]");
     }
 
     @Then("the dropdown should contain all expected categories:")
@@ -25,9 +25,7 @@ public class CatalogFilterTest {
         // Конвертируем DataTable в список строк (пропускаем заголовок)
         List<String> expectedCategories = dataTable.asList(String.class).subList(1, dataTable.height());
 
-        List<String> actualOptions = pageObject.getPage()
-                .locator("select[type=text] option")
-                .allTextContents();
+        List<String> actualOptions = pageObject.getAllTextContents("select[type=text] option");
 
         for (String expectedCategory : expectedCategories) {
             assertTrue(actualOptions.contains(expectedCategory),

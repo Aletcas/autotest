@@ -15,7 +15,7 @@ public class CatalogItemsTest {
 
     @When("I check the catalog items")
     public void iCheckTheCatalogItems() {
-        pageObject.getPage().waitForSelector("ul.catalog__list > li.catalog__item");
+        pageObject.waitForSelector("ul.catalog__list > li.catalog__item");
         boolean isItemCount = pageObject
                 .getPage()
                 .locator("ul.catalog__list > li.catalog__item")
@@ -25,7 +25,7 @@ public class CatalogItemsTest {
 
     @Then("I verify catalog items are displayed")
     public void iVerifyCatalogItemsAreDisplayed() {
-        pageObject.getPage().waitForSelector("ul.catalog__list > li.catalog__item");
+        pageObject.waitForSelector("ul.catalog__list > li.catalog__item");
         int itemCount = pageObject
                 .getPage()
                 .locator("ul.catalog__list > li.catalog__item")

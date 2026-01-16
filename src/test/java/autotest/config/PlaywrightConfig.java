@@ -1,5 +1,6 @@
 package autotest.config;
 
+import autotest.pages.PageObject;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
@@ -8,10 +9,8 @@ import lombok.Getter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Component;
 
 @Getter
-@Component
 @Configuration
 public class PlaywrightConfig {
     private final String testPageUrl = "https://algosstile.github.io/vue-app/index.html";
@@ -27,7 +26,7 @@ public class PlaywrightConfig {
     }
 
     @Bean
-    @Scope("singleton")
+    @Scope("singleton")  // Один браузер на все тесты - ОК
     public Browser browser(Playwright playwright) {
         if (browserInstance == null) {
             browserInstance = playwright.chromium().launch();
@@ -36,9 +35,15 @@ public class PlaywrightConfig {
     }
 
     @Bean
-    @Scope("prototype")
+    @Scope("cucumber-glue")  // ← ИЗМЕНИЛИ: одна Page на сценарий
     public Page page(Browser browser) {
         return browser.newPage();
+    }
+
+    @Bean
+    @Scope("cucumber-glue")  // ← ИЗМЕНИЛИ: один PageObject на сценарий
+    public PageObject pageObject(Page page) {
+        return new PageObject(page);
     }
 
     @PreDestroy

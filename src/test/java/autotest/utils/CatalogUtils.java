@@ -10,32 +10,28 @@ public class CatalogUtils {
     private final PageObject pageObject;
 
     public void selectCategory(String category) {
-        pageObject.getPage().selectOption(CatalogSelectors.CATEGORY_DROPDOWN, category);
+        pageObject.selectOption(CatalogSelectors.CATEGORY_DROPDOWN, category);
     }
 
     public void applyFilters() {
-        pageObject.getPage().locator(CatalogSelectors.APPLY_BUTTON).click();
+        pageObject.click(CatalogSelectors.APPLY_BUTTON);
         waitForFilters();
     }
 
     public void resetFilters() {
-        pageObject.getPage().locator(CatalogSelectors.RESET_BUTTON).click();
+        pageObject.click(CatalogSelectors.RESET_BUTTON);
         waitForFilters();
     }
 
     public List<String> getAllProductTitles() {
-        return pageObject.getPage()
-                .locator(CatalogSelectors.PRODUCT_TITLE)
-                .allTextContents();
+        return pageObject.getAllTextContents(CatalogSelectors.PRODUCT_TITLE);
     }
 
     public int getProductCount() {
-        return pageObject.getPage()
-                .locator(CatalogSelectors.PRODUCT_CARD)
-                .count();
+        return pageObject.count(CatalogSelectors.PRODUCT_CARD);
     }
 
     private void waitForFilters() {
-        pageObject.getPage().waitForTimeout(1000);
+        pageObject.waitForTimeout(1000);
     }
 }

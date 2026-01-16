@@ -19,16 +19,13 @@ public class PhoneTest {
 
     @Then("I should see phone number displayed")
     public void iShouldSeePhoneNumberDisplayed() {
-        assertTrue(pageObject.getPage().locator(PHONE_SELECTOR).count() > 0,
+        assertTrue(pageObject.count(PHONE_SELECTOR) > 0,
                 "Телефон должен отображаться на странице");
     }
 
     @Then("phone number should be clickable")
     public void phoneNumberShouldBeClickable() {
-        String href = pageObject.getPage()
-                .locator(PHONE_SELECTOR)
-                .first()
-                .getAttribute("href");
+        String href = pageObject.getAttribute(PHONE_SELECTOR, "href");
 
         assertTrue(href != null && href.startsWith("tel:"),
                 "Телефон должен иметь tel: ссылку: " + href);

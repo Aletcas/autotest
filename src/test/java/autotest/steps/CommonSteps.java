@@ -1,15 +1,22 @@
 package autotest.steps;
 
-import autotest.pages.PageObject;
+import autotest.config.PlaywrightConfig;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.LoadState;
 import io.cucumber.java.en.Given;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @RequiredArgsConstructor
 public class CommonSteps {
-    private final PageObject pageObject;
+    private final Page page;
+    private final PlaywrightConfig config;
 
     @Given("I open the website")
     public void iOpenTheWebsite() {
-        pageObject.openTestPage();
+        log.info("Opening website...");
+        page.navigate(config.getTestPageUrl());
+        page.waitForLoadState(LoadState.NETWORKIDLE);
     }
 }

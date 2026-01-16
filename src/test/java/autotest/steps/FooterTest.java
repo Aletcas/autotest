@@ -48,7 +48,7 @@ public class FooterTest {
                 .count() > 0;
         assertTrue(hasPrivacyLink, "Ссылка 'Политика конфиденциальности' должна присутствовать в футере");
 
-        String contactText = pageObject.getPage().locator(PRIVACY_POLICY_LINK_SELECTOR).textContent();
+        String contactText = pageObject.getText(PRIVACY_POLICY_LINK_SELECTOR);
         System.out.println("DEBUG: Текст контактной ссылки = " + contactText);
     }
 }

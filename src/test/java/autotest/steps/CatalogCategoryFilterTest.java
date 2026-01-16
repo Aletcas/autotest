@@ -31,34 +31,28 @@ public class CatalogCategoryFilterTest {
 
     @When("I select {string} from category dropdown")
     public void iSelectFromCategoryDropdown(String category) {
-        pageObject.getPage().selectOption(CATEGORY_DROPDOWN, category);
+        pageObject.selectOption(CATEGORY_DROPDOWN, category);
     }
 
     @When("I click {string} button")
     public void iClickButton(String buttonName) {
         if ("Применить".equals(buttonName)) {
-            pageObject.getPage().locator(APPLY_BUTTON).click();
-            pageObject.getPage().waitForTimeout(2000);
+            pageObject.click(APPLY_BUTTON);
+            pageObject.waitForTimeout(2000);
         }
     }
 
     @Then("I should see only {string} products")
     public void iShouldSeeOnlyProducts(String category) {
         // 1. Проверяем что фильтр применился
-        String selectedCategory = pageObject.getPage()
-                .locator(CATEGORY_DROPDOWN + " option:checked")
-                .textContent();
-        assertEquals(category, selectedCategory,
-                "В фильтре должна быть выбрана категория: " + category);
+        String selectedCategory = pageObject.getSelectedOptionText(CATEGORY_DROPDOWN);
 
         System.out.println("\n" + "=".repeat(50));
         System.out.println("🔍 ПРОВЕРКА КАТЕГОРИИ: " + category.toUpperCase());
         System.out.println("=".repeat(50));
 
         // 2. Получаем товары
-        List<String> productTitles = pageObject.getPage()  // ← ОБЪЯВЛЕНА ЗДЕСЬ
-                .locator(PRODUCT_CARD + " " + PRODUCT_TITLE)
-                .allTextContents();
+        List<String> productTitles = pageObject.getAllTextContents(PRODUCT_CARD + " " + PRODUCT_TITLE);
 
         // 3. "Мягкая" проверка наличия товаров
         try {

@@ -1,19 +1,17 @@
 package autotest.pages;
 
-import autotest.config.PlaywrightConfig;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
+import lombok.Getter;
 
-@Component
-@RequiredArgsConstructor
+import java.util.List;
+
 public class PageObject {
+    @Getter
     private final Page page;
-    private final PlaywrightConfig config;
 
-    public Page getPage() {
-        return page;
+    public PageObject(Page page) {
+        this.page = page;
     }
 
     public String getTitle() {
@@ -38,10 +36,6 @@ public class PageObject {
         page.navigate(url);
     }
 
-    public void openTestPage() {
-        navigateTo(config.getTestPageUrl());
-    }
-
     public void click(String selector) {
         page.locator(selector).click();
     }
@@ -58,4 +52,32 @@ public class PageObject {
         page.waitForSelector(selector);
     }
 
+    // ДОБАВИТЬ эти методы:
+    public void selectOption(String selector, String value) {
+        page.selectOption(selector, value);
+    }
+
+    public void waitForTimeout(int milliseconds) {
+        page.waitForTimeout(milliseconds);
+    }
+
+    public Locator locator(String selector) {
+        return page.locator(selector);
+    }
+
+    public List<String> getAllTextContents(String selector) {
+        return page.locator(selector).allTextContents();
+    }
+
+    public String getAttribute(String selector, String attribute) {
+        return page.locator(selector).getAttribute(attribute);
+    }
+
+    public String getSelectedOptionText(String selector) {
+        return page.locator(selector + " option:checked").textContent();
+    }
+
+    public int count(String selector) {
+        return page.locator(selector).count();
+    }
 }
