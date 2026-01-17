@@ -34,13 +34,13 @@ public class CatalogCategoryFilterTest {
         pageObject.selectOption(CATEGORY_DROPDOWN, category);
     }
 
-    @When("I click {string} button")
-    public void iClickButton(String buttonName) {
-        if ("Применить".equals(buttonName)) {
-            pageObject.click(APPLY_BUTTON);
-            pageObject.waitForTimeout(2000);
-        }
-    }
+//    @When("I click {string} button")
+//    public void iClickButton(String buttonName) {
+//        if ("Применить".equals(buttonName)) {
+//            pageObject.click(APPLY_BUTTON);
+//            pageObject.waitForTimeout(2000);
+//        }
+//    }
 
     @Then("I should see only {string} products")
     public void iShouldSeeOnlyProducts(String category) {

@@ -11,14 +11,13 @@ public final class CatalogSelectors {
     // ТОВАРЫ
     public static final String PRODUCT_CARD = "li.catalog__item";
     public static final String PRODUCT_TITLE = "h3.catalog__title";
-    public static final String PRODUCT_PRICE = ".catalog__item-price";
-    public static final String BUY_BUTTON = ".catalog__item-buy";
 
-    // ПАГИНАЦИЯ
-    public static final String PAGINATION = ".pagination";
-    public static final String PAGE_NUMBER = ".pagination a";
 
     // ДРУГИЕ ЭЛЕМЕНТЫ КАТАЛОГА
-    public static final String PRODUCT_COUNT = ".catalog__count";
-    public static final String FILTER_SECTION = ".filters";
+
+    public static final String MIN_PRICE_INPUT = "input[name='min-price']";
+    public static final String MAX_PRICE_INPUT = "input[name='max-price']";
+    public static final String PRODUCT_PRICE = ".catalog__price";
+
+
 }

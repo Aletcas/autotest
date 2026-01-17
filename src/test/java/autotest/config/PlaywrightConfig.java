@@ -35,13 +35,13 @@ public class PlaywrightConfig {
     }
 
     @Bean
-    @Scope("cucumber-glue")  // ← ИЗМЕНИЛИ: одна Page на сценарий
+    @Scope("cucumber-glue")  // одна Page на сценарий
     public Page page(Browser browser) {
         return browser.newPage();
     }
 
     @Bean
-    @Scope("cucumber-glue")  // ← ИЗМЕНИЛИ: один PageObject на сценарий
+    @Scope("cucumber-glue")  // один PageObject на сценарий
     public PageObject pageObject(Page page) {
         return new PageObject(page);
     }

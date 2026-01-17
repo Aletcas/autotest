@@ -60,53 +60,91 @@ Feature: Playwright Tests
   Scenario: Filter products by "Самокаты" category
     Given I open the website
     When I select "Самокаты" from category dropdown
-    And I click "Применить" button
+    And I click Apply filter button
     Then I should see only "Самокаты" products
 
   @filter @category
   Scenario: Filter products by "Велосипеды" category
     Given I open the website
     When I select "Велосипеды" from category dropdown
-    And I click "Применить" button
+    And I click Apply filter button
     Then I should see only "Велосипеды" products
 
   @filter @category
   Scenario: Filter products by "Телефоны" category
     Given I open the website
     When I select "Телефоны" from category dropdown
-    And I click "Применить" button
+    And I click Apply filter button
     Then I should see only "Телефоны" products
 
   @filter @category
   Scenario: Filter products by "Гаджеты" category
     Given I open the website
     When I select "Гаджеты" from category dropdown
-    And I click "Применить" button
+    And I click Apply filter button
     Then I should see only "Гаджеты" products
 
   @filter @category
   Scenario: Filter products by "Аудио" category
     Given I open the website
     When I select "Аудио" from category dropdown
-    And I click "Применить" button
+    And I click Apply filter button
     Then I should see only "Аудио" products
 
   @filter @category
   Scenario: Filter products by "Скутеры и скейты" category
     Given I open the website
     When I select "Скутеры и скейты" from category dropdown
-    And I click "Применить" button
+    And I click Apply filter button
     Then I should see only "Скутеры и скейты" products
 
   @filter @category
   Scenario: Filter products by "Дроны" category
     Given I open the website
     When I select "Дроны" from category dropdown
-    And I click "Применить" button
+    And I click Apply filter button
     Then I should see only "Дроны" products
 
   # ==================== PRICE FILTERS ====================
+  @filter @price
+  Scenario: Filter with price range that includes all products
+    Given I open the website
+    When I apply price filter with minimum "0" and maximum "50000"
+    Then I should see exactly 21 products
+    And I should see products only with prices between "0" and "50000"
 
+  @filter @price
+  Scenario: Filter with exact minimum price
+    Given I open the website
+    When I apply price filter with minimum "4990" and maximum "4990"
+    Then I should see at least 1 product
+    And all products should have price 4990
+
+  @filter @price
+  Scenario: Filter with exact maximum price
+    Given I open the website
+    When I apply price filter with minimum "44999" and maximum "44999"
+    Then I should see at least 1 product
+    And all products should have price 44999
+
+  @filter @price
+  Scenario: Filter with empty range - no products
+    Given I open the website
+    When I apply price filter with minimum "50000" and maximum "60000"
+    Then no products should be displayed
+
+  @filter @price
+  Scenario Outline: Filter with different price ranges
+    Given I open the website
+    When I apply price filter with minimum "<min>" and maximum "<max>"
+    Then I should see products only with prices between "<min>" and "<max>"
+
+    Examples:
+      | min   | max   |
+      | 0     | 10000 |
+      | 10000 | 30000 |
+      | 30000 | 50000 |
+      | 4990  | 44999 |
   # ==================== BUTTONS ====================
 
   @button
